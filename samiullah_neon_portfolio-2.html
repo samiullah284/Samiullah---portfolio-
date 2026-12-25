@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Samiullah — Front-End Developer. Turning ideas into interactive digital experiences.">
+<meta name="theme-color" content="#050511">
+<title>SAMIULLAH — Digital Architect</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#050511;--panel:#0b0b20;--panel2:#10102b;--blue:#26d9ff;--purple:#9a4dff;--pink:#d35bff;--white:#f5f4ff;--muted:#a5a4c4;--line:rgba(124,112,255,.22);--glow:0 0 24px rgba(38,217,255,.25),0 0 55px rgba(154,77,255,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 15%,rgba(24,84,255,.19),transparent 35%),radial-gradient(ellipse at 85% 25%,rgba(150,35,255,.2),transparent 36%),radial-gradient(ellipse at 50% 100%,rgba(25,125,255,.12),transparent 40%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(113,120,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(113,120,255,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:fixed;z-index:50;inset:0 0 auto;background:rgba(5,5,17,.72);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 1.1rem Orbitron,sans-serif;letter-spacing:.13em}.logo b{color:var(--blue);text-shadow:0 0 15px var(--blue)}
+.links{display:flex;align-items:center;gap:27px;color:#b9b6d8;font-size:.83rem}.links a{transition:.2s}.links a:hover,.links a.active{color:var(--blue);text-shadow:0 0 12px var(--blue)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;border:1px solid rgba(38,217,255,.65);border-radius:5px;background:linear-gradient(105deg,rgba(38,217,255,.16),rgba(154,77,255,.2));box-shadow:inset 0 0 18px rgba(38,217,255,.07),0 0 20px rgba(38,217,255,.12);font-size:.82rem;font-weight:700;letter-spacing:.04em;transition:.25s}
+.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:var(--glow);border-color:var(--blue)}
+.btn.alt{background:rgba(255,255,255,.025);border-color:var(--line);box-shadow:none;color:#d0cdeb}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:5px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 75px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.kicker{font:500 .7rem Orbitron,sans-serif;letter-spacing:.22em;color:var(--blue);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:35px;height:1px;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+h1{font:800 clamp(3.4rem,8.5vw,7.3rem)/.98 Orbitron,sans-serif;letter-spacing:-.075em;margin:25px 0 20px}
+h1 .line2{display:block;background:linear-gradient(95deg,#fff 5%,var(--blue) 43%,#9d6bff 78%,#e17aff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(91,115,255,.3))}
+.role{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:600;margin-bottom:13px}.role span{color:var(--blue)}
+.intro{max-width:580px;color:var(--muted);font-size:1rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.status{margin-top:35px;display:flex;align-items:center;gap:10px;font: .66rem Orbitron,sans-serif;letter-spacing:.13em;color:#aaa9cb}
+.pulse{height:8px;width:8px;border-radius:50%;background:#62ffbd;box-shadow:0 0 13px #62ffbd;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #62ffbd}}
+.visual{height:510px;position:relative;display:grid;place-items:center;isolation:isolate}
+.ring{position:absolute;width:min(440px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(38,217,255,.35);box-shadow:0 0 40px rgba(38,217,255,.1),inset 0 0 40px rgba(154,77,255,.08);animation:spin 32s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;inset:30px;border:1px solid rgba(154,77,255,.5);border-radius:50%;transform:rotateX(68deg) rotate(35deg)}
+.ring:after{inset:70px;border-color:rgba(38,217,255,.45);transform:rotateX(68deg) rotate(-48deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo{position:absolute;width:270px;height:270px;border-radius:50%;background:linear-gradient(135deg,rgba(38,217,255,.22),rgba(154,77,255,.28));filter:blur(45px);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) scale(1.08)}}
+.emblem{position:relative;width:230px;height:230px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(13,27,61,.9),rgba(35,13,69,.85));border:1px solid rgba(93,220,255,.8);clip-path:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%);box-shadow:var(--glow)}
+.emblem:before{content:"";position:absolute;inset:9px;border:1px solid rgba(173,117,255,.6);clip-path:inherit}
+.emblem strong{font:800 3.2rem Orbitron,sans-serif;color:#e9fbff;text-shadow:0 0 12px var(--blue),0 0 32px var(--purple)}
+.float-label{position:absolute;padding:10px 13px;background:rgba(9,10,30,.88);border:1px solid var(--line);box-shadow:var(--glow);font: .62rem Orbitron,sans-serif;letter-spacing:.1em;color:#d7eaff}
+.fl1{top:12%;right:0}.fl2{bottom:16%;left:0}.fl3{bottom:8%;right:2%}
+.scroll{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);font: .58rem Orbitron,sans-serif;letter-spacing:.25em;color:#77779d}
+.scroll:after{content:"";display:block;height:32px;width:1px;background:linear-gradient(var(--blue),transparent);margin:8px auto 0}
+section.content{padding:105px 0}
+.section-top{margin-bottom:38px}.num{font: .68rem Orbitron,sans-serif;letter-spacing:.2em;color:var(--blue);margin-bottom:12px;display:block}
+h2{font:700 clamp(2rem,4.5vw,3.6rem)/1.12 Orbitron,sans-serif;letter-spacing:-.055em}
+.section-desc{color:var(--muted);max-width:650px;margin-top:14px}
+.neon-text{color:var(--blue);text-shadow:0 0 22px rgba(38,217,255,.3)}
+.about-grid,.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.panel{position:relative;padding:28px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(15,17,48,.88),rgba(8,9,25,.9));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));transition:.3s}
+.panel:before{content:"";position:absolute;top:0;left:0;width:65px;height:1px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.panel:hover{transform:translateY(-5px);border-color:rgba(38,217,255,.6);box-shadow:var(--glow)}
+.panel h3{font:600 1.05rem Orbitron,sans-serif;margin:15px 0 9px}.panel p{color:var(--muted);font-size:.91rem}
+.symbol{height:42px;width:42px;display:grid;place-items:center;color:var(--blue);border:1px solid rgba(38,217,255,.35);background:rgba(38,217,255,.08);font-size:1.2rem}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill{padding:18px 17px;border:1px solid var(--line);background:rgba(12,13,37,.78)}
+.skill strong{font-size:.9rem}.skill small{display:block;margin-top:4px;color:#8889b3;font: .59rem Orbitron,sans-serif;letter-spacing:.12em}
+.meter{height:3px;background:#262447;margin-top:15px}.meter i{height:100%;display:block;width:var(--level);background:linear-gradient(90deg,var(--blue),var(--purple));box-shadow:0 0 10px var(--blue)}
+.project{min-height:235px;display:flex;flex-direction:column;justify-content:space-between}
+.project-head{display:flex;justify-content:space-between;align-items:center}.tag{font: .58rem Orbitron,sans-serif;color:var(--blue);border:1px solid rgba(38,217,255,.35);padding:6px 9px;letter-spacing:.1em}
+.project h3{font-size:1.1rem}.project p{margin-top:8px}.project-foot{font: .62rem Orbitron,sans-serif;color:#b6a4ff;letter-spacing:.12em;margin-top:20px}
+.path{border-left:1px solid rgba(38,217,255,.5);margin-left:9px;padding-left:28px}.path-item{position:relative;padding-bottom:30px}.path-item:before{content:"";position:absolute;left:-34px;top:5px;width:10px;height:10px;background:var(--blue);border-radius:50%;box-shadow:0 0 15px var(--blue)}.path-item small{font: .61rem Orbitron,sans-serif;color:var(--purple);letter-spacing:.15em}.path-item h3{font-size:1rem;margin:5px 0}.path-item p{font-size:.88rem;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.contact-line{padding:16px 18px;border:1px solid var(--line);background:rgba(11,12,33,.75);margin-bottom:11px}.contact-line small{display:block;font: .6rem Orbitron,sans-serif;color:var(--purple);letter-spacing:.15em;margin-bottom:4px}.contact-line span{font-size:.9rem;overflow-wrap:anywhere}
+form{display:grid;gap:12px}input,textarea{width:100%;background:#08091d;color:white;border:1px solid var(--line);padding:14px 15px;font:inherit;outline:none;border-radius:2px}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 15px rgba(38,217,255,.1)}textarea{min-height:125px;resize:vertical}.form-note{font-size:.72rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#8584a7;font: .6rem Orbitron,sans-serif;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .75s,transform .75s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.visual{height:380px;grid-row:1}.hero{padding-top:120px}.skills{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}.links{display:none;position:absolute;top:78px;left:0;right:0;background:#08091d;padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}section.content{padding:78px 0}.visual{height:315px}.ring{width:275px}.emblem{width:165px;height:165px}.emblem strong{font-size:2.5rem}.float-label{font-size:.5rem;padding:8px}.about-grid,.project-grid{grid-template-columns:1fr}.panel{padding:22px}h1{font-size:clamp(3rem,15vw,5rem)}.scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Animated portfolio emblem — isolated change */
+.emblem strong { position: relative; display: grid; place-items: center; }
+.emblem .orbit-core {
+  position: relative; z-index: 2; font-family: 'Orbitron', sans-serif;
+  font-size: .72em; font-weight: 900; letter-spacing: -0.06em;
+  color: #fff; text-shadow: 0 0 10px #66e5ff, 0 0 24px #8b5cff;
+  animation: coreFloat 2.8s ease-in-out infinite;
+}
+.emblem .orbit-mark {
+  position: absolute; z-index: 3; top: -24%; right: -27%;
+  color: #a78bff; font-size: .42em;
+  text-shadow: 0 0 12px #a78bff, 0 0 24px #6ee7ff;
+  animation: starOrbit 4s linear infinite;
+}
+.emblem .orbit-code {
+  position: absolute; z-index: 1; bottom: -23%; left: -28%;
+  font-family: 'Orbitron', sans-serif; font-size: .22em;
+  color: #6ee7ff; letter-spacing: .12em;
+  text-shadow: 0 0 10px #6ee7ff;
+  animation: codePulse 2s ease-in-out infinite;
+}
+@keyframes coreFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.06); } }
+@keyframes starOrbit { from { transform: rotate(0deg) translateX(5px) rotate(0deg); } to { transform: rotate(360deg) translateX(5px) rotate(-360deg); } }
+@keyframes codePulse { 0%,100% { opacity: .45; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .emblem .orbit-core, .emblem .orbit-mark, .emblem .orbit-code { animation: none; }
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">SAMI<b>://</b></a>
+<nav class="links" id="links"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a><a href="#contact">CONTACT</a></nav>
+<a class="nav-cta" href="#contact">CONNECT <span>↗</span></a><button class="menu" id="menu" aria-label="Open menu">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div class="reveal"><div class="kicker">WELCOME TO MY DIGITAL SPACE</div>
+<h1>SAMIULLAH<span class="line2">.DEV</span></h1>
+<div class="role">Front-End <span>Developer</span></div>
+<p class="intro">Turning Ideas Into Interactive Digital Experiences. I build modern, responsive web interfaces with a focus on clean design, thoughtful details and a little futuristic energy.</p>
+<div class="hero-actions"><a class="btn" href="#projects">EXPLORE PROJECTS <span>↗</span></a><a class="btn alt" href="#about">ABOUT ME</a></div>
+<div class="status"><i class="pulse"></i> CURRENT MODE: LEARNING / BUILDING / EVOLVING</div></div>
+<div class="visual reveal"><div class="halo"></div><div class="ring"></div><div class="emblem"><strong><span class="orbit-mark">✦</span><span class="orbit-core">S</span><span class="orbit-code">&lt;/&gt;</span></strong></div><div class="float-label fl1">HTML · CSS</div><div class="float-label fl2">DESIGN × CODE</div><div class="float-label fl3">SYSTEM ONLINE_</div></div>
+</div><div class="scroll">SCROLL TO EXPLORE</div></section>
+<section class="content" id="about"><div class="wrap"><div class="section-top reveal"><span class="num">01 / THE HUMAN BEHIND THE CODE</span><h2>Not just pixels.<br><span class="neon-text">A mindset to build.</span></h2><p class="section-desc">I believe every great digital product starts with curiosity, experimentation and the courage to keep improving.</p></div>
+<div class="about-grid"><article class="panel reveal"><div class="symbol">✧</div><h3>WHO AM I?</h3><p>I'm Samiullah, a student of DAE Information & Communication Technology at CTTI Islamabad, building my foundation in technology while exploring front-end development.</p></article>
+<article class="panel reveal"><div class="symbol">⌘</div><h3>MY APPROACH</h3><p>I enjoy understanding how things work, solving problems and turning ideas into real interfaces. I learn by experimenting, practising and creating projects.</p></article></div></div></section>
+<section class="content" id="skills"><div class="wrap"><div class="section-top reveal"><span class="num">02 / TECH ARSENAL</span><h2>Tools of my <span class="neon-text">craft.</span></h2><p class="section-desc">My current learning toolkit. The journey is ongoing — these indicators are visual placeholders, not certified skill ratings.</p></div>
+<div class="skills reveal">
+<div class="skill"><strong>HTML5</strong><small>WEB STRUCTURE</small><div class="meter"><i style="--level:82%"></i></div></div>
+<div class="skill"><strong>CSS3</strong><small>STYLING & LAYOUT</small><div class="meter"><i style="--level:76%"></i></div></div>
+<div class="skill"><strong>JavaScript</strong><small>LEARNING</small><div class="meter"><i style="--level:30%"></i></div></div>
+<div class="skill"><strong>Responsive UI</strong><small>ADAPTIVE DESIGN</small><div class="meter"><i style="--level:55%"></i></div></div>
+<div class="skill"><strong>Python</strong><small>LEARNING</small><div class="meter"><i style="--level:18%"></i></div></div>
+<div class="skill"><strong>Git / GitHub</strong><small>EXPLORING</small><div class="meter"><i style="--level:22%"></i></div></div>
+<div class="skill"><strong>UI Design</strong><small>CREATIVE PRACTICE</small><div class="meter"><i style="--level:42%"></i></div></div>
+<div class="skill"><strong>Problem Solving</strong><small>ALWAYS PRACTISING</small><div class="meter"><i style="--level:45%"></i></div></div>
+</div></div></section>
+<section class="content" id="projects"><div class="wrap"><div class="section-top reveal"><span class="num">03 / SELECTED EXPERIMENTS</span><h2>Ideas into <span class="neon-text">reality.</span></h2><p class="section-desc">A collection of projects and concepts. Add your live project links as each build is completed.</p></div>
+<div class="project-grid">
+<article class="panel project reveal"><div><div class="project-head"><div class="symbol">◈</div><span class="tag">WEB / PERSONAL</span></div><h3>PERSONAL PORTFOLIO</h3><p>A futuristic responsive space to present my work, technical interests and learning journey.</p></div><div class="project-foot">CURRENT BUILD — THIS WEBSITE</div></article>
+<article class="panel project reveal"><div><div class="project-head"><div class="symbol">▦</div><span class="tag">INTERFACE CONCEPT</span></div><h3>NEXORA OS</h3><p>A browser-based desktop environment concept with windows, utilities and a custom interface.</p></div><div class="project-foot">BROWSER PROTOTYPE</div></article>
+<article class="panel project reveal"><div><div class="project-head"><div class="symbol">＋</div><span class="tag">JAVASCRIPT PRACTICE</span></div><h3>INTERACTIVE CALCULATOR</h3><p>A practical mini-project focused on interface interaction, input and calculation logic.</p></div><div class="project-foot">PRACTICE PROJECT</div></article>
+<article class="panel project reveal"><div><div class="project-head"><div class="symbol">⌁</div><span class="tag">NEXT EXPERIMENT</span></div><h3>COMING NEXT</h3><p>New experiments and useful web experiences will be added as I continue to grow.</p></div><div class="project-foot">IN DEVELOPMENT</div></article>
+</div></div></section>
+<section class="content" id="journey"><div class="wrap"><div class="section-top reveal"><span class="num">04 / THE ROAD AHEAD</span><h2>Always in <span class="neon-text">progress.</span></h2><p class="section-desc">Building a strong base today for bigger things tomorrow.</p></div>
+<div class="panel reveal"><div class="path">
+<div class="path-item"><small>01 — PRESENT</small><h3>DAE · Information & Communication Technology</h3><p>Studying at CTTI Islamabad and developing a foundation in computing and technology.</p></div>
+<div class="path-item"><small>02 — CURRENT FOCUS</small><h3>Front-End Development</h3><p>Practising HTML, CSS, responsive layouts and JavaScript through hands-on projects.</p></div>
+<div class="path-item"><small>03 — NEXT CHAPTER</small><h3>Full-Stack Development</h3><p>Working towards modern frameworks, backend fundamentals and more ambitious applications.</p></div>
+</div></div></div></section>
+<section class="content" id="contact"><div class="wrap"><div class="section-top reveal"><span class="num">05 / OPEN A CHANNEL</span><h2>Let's create<br><span class="neon-text">something meaningful.</span></h2><p class="section-desc">Have a project idea, feedback or just want to talk tech? Send a message.</p></div>
+<div class="contact-grid"><div class="reveal"><div class="contact-line"><small>EMAIL</small><span>saeedraza786555@gmail.com</span></div><div class="contact-line"><small>GITHUB</small><span>github.com/samiullah</span></div><div class="contact-line"><small>BASED IN</small><span>Pakistan</span></div></div>
+<form class="panel reveal" id="contactForm"><input id="sender" placeholder="Your name" required><input id="senderEmail" type="email" placeholder="Your email" required><textarea id="message" placeholder="Write your message..." required></textarea><button class="btn" type="submit">PREPARE MESSAGE ↗</button><p class="form-note">This opens your email application. Replace the placeholder email address in the code first.</p></form></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> SAMIULLAH — BUILT WITH CURIOSITY.</span><span>FUTURE IS BUILT, NOT WAITED FOR. <b style="color:var(--blue)">✦</b></span></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('sender').value.trim(),email=document.getElementById('senderEmail').value.trim(),message=document.getElementById('message').value.trim();location.href='mailto:saeedraza786555@gmail.com?subject='+encodeURIComponent('Portfolio message from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message)});
+const sections=[...document.querySelectorAll('main section')],navLinks=[...links.querySelectorAll('a')];
+window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-150)current=s.id});navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+current))});
+</script>
+</body>
+</html>
